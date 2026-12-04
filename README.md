@@ -39,8 +39,8 @@ stricter than the 3B and 14B ones.
   [turbofan-rul](https://github.com/mateus-aleixo/turbofan-rul).
 - CI runs prompt-injection cases (`evals/injection_cases.jsonl`): instructions hidden in
   corpus documents have to be treated as text.
-- I trained a cross-encoder reranker and left it out. It added 0.02 to recall@5 for 899 ms
-  per query.
+- I tested a pretrained cross-encoder reranker and left it out. It added 0.02 to recall@5
+  for 899 ms per query.
 - The corpus is public-domain US Army technical manuals, downloaded by
   `scripts/fetch_corpus.py`.
 
