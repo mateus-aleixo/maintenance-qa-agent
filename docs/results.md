@@ -1,9 +1,9 @@
 # Results
 
-**No benchmark numbers yet: honestly.** Retrieval recall, answer correctness and
-abstention risk require the manually verified golden set (M1/M4); until then this
-file records only what has actually been run, which is the pipeline working
-end to end.
+The experiments in the order they were run; a section that corrects an earlier one says
+so. The question sets grew from 20 hand-written questions to 206 (126 hand-written, 80
+generated from corpus chunks). The README's headline numbers come from the 100-question
+pool, with thresholds fitted on one half and risk measured on the other.
 
 ## Verified end to end
 
@@ -721,19 +721,12 @@ for a human with the book open.
 - **A harder hand-written batch.** Every hand-written set lands at 0.30-0.42 error
   while the generated set sits at 0.588. Questions spanning two sections, or
   requiring a figure, would test the gate where it is weakest.
-- **M4**: reranker before/after: recall@5 without vs with the trained cross-encoder.
-- **M4**: abstention: held-out selective risk vs α, answer rate, Mondrian breakdown.
-- **M5**: answer correctness (judge + exact-match subset), cost and latency by provider.
-
-Planned tables (see README roadmap):
-
-- **M1**: retrieval recall@5 on the manually verified golden set (not the seeds).
-- **M4**: reranker before/after: recall@5 without vs with the trained
-  cross-encoder, same split, same seed.
-- **M4**: abstention: held-out selective risk vs α, answer rate, per-group
-  (Mondrian) breakdown, and the risk plot.
-- **M5**: end-to-end answer correctness (LLM-judge + exact-match subset), cost
-  and latency per question by provider.
+- **Risk per group.** The gate can fit a threshold per group of questions (Mondrian),
+  falling back to the global one below 30 calibration questions. No run here assigns
+  groups, so every number above uses the global threshold. A breakdown by question
+  type needs more questions per type.
+- **Exact match beside the judge.** An exact-match score on a subset of the answers,
+  and cost and latency per question for each provider.
 
 Rule carried over from turbofan-rul: the headline is whatever the data says,
 including when the boring baseline wins.

@@ -14,18 +14,19 @@ measured on the other half.
 
 | risk | without the gate | with the gate | target |
 |---|---|---|---|
-| answering a question the manuals can't answer | 0.260 | 0.031 at 64% coverage | met at α = 0.1 |
-| any mistake (unanswerable or wrong) | 0.540 | 0.312 at 64% coverage | met at α = 0.4, not at 0.2 |
+| answering a question the manuals can't answer | 0.260 (13 of 50) | 0.031 (1 of 32 answered) at 64% coverage | met at α = 0.1 |
+| any mistake (unanswerable or wrong) | 0.540 (27 of 50) | 0.312 (10 of 32 answered) at 64% coverage | met at α = 0.4, not at 0.2 |
 
 The gate is only as good as the score it ranks answers by. A score that the model writes as
 text took just 9 distinct values, so coverage could only move in big steps. Reading P(YES)
 from the token probabilities instead raised the ranking AUC from 0.697 to 0.821.
 
 Model size helped the gate more than the answers. Under one fixed judge, the 14B generator
-answered slightly worse than the 7B (base error 0.373 against 0.347), but it was much better
-at spotting questions its excerpts couldn't answer, and it is the only one that reaches
-α = 0.2, at 30% coverage. The judge has to stay fixed in a comparison like this, because
-the 7B judge is stricter than the 3B and 14B ones.
+answered slightly worse than the 7B (28 of the 75 answerable questions wrong, against 26), but
+it was much better at spotting questions its excerpts couldn't answer, and it is the only one
+that reaches α = 0.2: it answers 15 of the 50 test questions (30% coverage), 2 of them
+wrongly. The judge has to stay fixed in a comparison like this, because the 7B judge is
+stricter than the 3B and 14B ones.
 
 [docs/results.md](docs/results.md) has the full tables and the experiments behind them.
 
