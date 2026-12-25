@@ -49,7 +49,7 @@ More in [docs/architecture.md](docs/architecture.md) and the
 
 ## Live API
 
-`https://245evfkghe.execute-api.eu-west-1.amazonaws.com`
+[`https://245evfkghe.execute-api.eu-west-1.amazonaws.com`](https://245evfkghe.execute-api.eu-west-1.amazonaws.com/docs)
 
     curl "$API/retrieve?q=What+does+low+oil+pressure+at+idle+indicate%3F&k=3"
     curl "$API/gate?score=0.05"     # -> abstain, below the calibrated threshold
