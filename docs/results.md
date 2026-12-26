@@ -337,9 +337,9 @@ configurations could not reach at any threshold.
 
 The reason is in the last column of the first table. What improved with scale was not
 answer accuracy but **the model's judgement about the evidence**: mean support score on
-questions the corpus cannot answer falls **0.080 → 0.060 → 0.020**. The 14 B is
-markedly better at recognising when the excerpts do not contain the answer, and that is
-what the gate acts on.
+questions the corpus cannot answer falls **0.080 → 0.060 → 0.020**, and that score is
+what the gate acts on. The replies themselves do not differ: all three models reply
+`INSUFFICIENT EVIDENCE` to all 25 of those questions.
 
 **So scaling bought calibration, not correctness.** That is not what "the binding
 constraint is the generator" predicted: the prediction was right about the *outcome*

@@ -27,11 +27,11 @@ text took just 9 distinct values, so coverage could only move in big steps. Read
 from the token probabilities instead raised the ranking AUC from 0.697 to 0.821.
 
 Model size helped the gate more than the answers. Under one fixed judge, the 14B generator
-answered slightly worse than the 7B (28 of the 75 answerable questions wrong, against 26), but
-it was much better at spotting questions its excerpts couldn't answer, and it is the only one
-that reaches α = 0.2: it answers 15 of the 50 test questions (30% coverage), 2 of them
-wrongly. The judge has to stay fixed in a comparison like this, because the 7B judge is
-stricter than the 3B and 14B ones.
+answered slightly worse than the 7B (28 of the 75 answerable questions wrong, against 26). All
+three models reply INSUFFICIENT EVIDENCE to all 25 unanswerable questions, but the 14B scores
+those replies lowest, and it is the only one that reaches α = 0.2: it answers 15 of the 50 test
+questions (30% coverage), 2 of them wrongly. The judge has to stay fixed in a comparison like
+this, because the 7B judge is stricter than the 3B and 14B ones.
 
 [docs/results.md](docs/results.md) has the full tables and the experiments behind them.
 
