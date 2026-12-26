@@ -1,7 +1,7 @@
 [project]
 name = "conformal-rag"
 version = "0.1.0"
-description = "RAG over industrial maintenance manuals with conformal abstention: answers carry a calibrated error guarantee, or the system declines."
+description = "RAG over industrial maintenance manuals that declines to answer when its confidence is below a calibrated threshold."
 authors = [{ name = "Mateus Filipe Aleixo", email = "mateusfilipealeixo@gmail.com" }]
 readme = "README.md"
 license = { text = "MIT" }

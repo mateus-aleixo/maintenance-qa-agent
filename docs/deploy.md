@@ -9,9 +9,8 @@ Live: `https://245evfkghe.execute-api.eu-west-1.amazonaws.com`
 
 **The generator is deliberately not hosted.** It is a 14B model, which does not fit
 in a Lambda and is not something a free demo endpoint should pay for per request. What is served is
-retrieval and the calibrated gate: `/retrieve`, `/gate`, `/gates`. `/ask` returns 503
-with an explanation until an operator sets `LLM_BASE_URL` to any OpenAI-compatible
-endpoint, which is a configuration change rather than a different code path.
+retrieval and the calibrated gate: `/retrieve`, `/gate`, `/gates`. `/ask` always declines,
+because generation is not hosted.
 
 ## What it costs
 
@@ -23,7 +22,8 @@ endpoint, which is a configuration change rather than a different code path.
 | CloudWatch logs | 5 GB ingest / month | ~0 |
 
 The stage is throttled to 5 req/s (burst 10) and a $5/month budget alarm emails at
-80%, so the worst case is capped twice over.
+80%. The throttle limits how fast the cost can grow and the alarm warns early. Neither
+stops spending.
 
 Measured: **cold start ~8 s, warm well under a second**. Cold start is dominated by
 pulling a 456 MB image and loading a 33M-parameter ONNX encoder. The function runs at
@@ -75,14 +75,17 @@ the first full apply:
 ```powershell
 cd infra
 terraform init
-terraform apply -target=aws_ecr_repository.api -var budget_email=YOU@example.com
+terraform apply "-target=aws_ecr_repository.api" -var budget_email=YOU@example.com
 
 $acct = aws sts get-caller-identity --query Account --output text
 $reg  = "$acct.dkr.ecr.eu-west-1.amazonaws.com"
 aws ecr get-login-password --region eu-west-1 | docker login --username AWS --password-stdin $reg
 
-python -m conformal_seg.registry --run metal_nut   # models/ must exist before build
-docker build -t "$reg/conformal-rag:latest" ..
+# models/ must exist before the build: take the published registry, or build your own with
+# scripts/export_embedder.py and `python -m conformal_rag.registry --gate gate_v3_14b`
+gh release download registry-v1 --repo mateus-aleixo/maintenance-qa-agent --pattern registry.tar.gz --dir ..
+tar -xzf ../registry.tar.gz -C ..
+docker build --provenance=false -t "$reg/conformal-rag:latest" ..
 docker push "$reg/conformal-rag:latest"
 
 terraform apply -var budget_email=YOU@example.com
@@ -99,20 +102,21 @@ gh variable set AWS_REGION   --body eu-west-1
 gh variable set API_ENDPOINT --body (terraform output -raw api_endpoint)
 ```
 
-After that every deploy is `git tag v0.2.0 && git push --tags`, or
+After that every deploy is `git tag vX.Y.Z && git push --tags`, or
 `gh workflow run deploy`.
 
 ## Verify
 
 ```bash
+API=https://245evfkghe.execute-api.eu-west-1.amazonaws.com
 curl $API/health
-curl $API/models
-curl -X POST "$API/predict?category=metal_nut" -F image=@part.png
+curl $API/gates
+curl "$API/retrieve?q=What+happens+if+the+thermostat+fails%3F&k=3"
 ```
 
-The deploy job's smoke test checks `/models` reports `metal_nut`, not just that
-`/health` is up: an image built without a registry starts happily and serves 503 on
-every prediction, which is a failed deploy that a health check alone calls green.
+The deploy job's smoke test checks that `/gates` reports a threshold as well as
+`/health`: an image built without a registry starts happily and serves 503 on every
+retrieval.
 
 ## Teardown
 

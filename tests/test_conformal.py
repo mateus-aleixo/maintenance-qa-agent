@@ -17,12 +17,11 @@ def _synthetic(n: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
 
 
 def test_threshold_meets_risk_in_expectation():
-    """The guarantee is E[risk among answered] ≤ α over the calibration draw.
+    """With a score that ranks the errors, the mean held-out risk stays under α.
 
-    Individual splits fluctuate around the boundary by design — a per-split
-    assertion would be testing noise. So: the MEAN held-out risk across many
-    independent calibration/test splits must respect α (small numerical slack),
-    and gross per-split violations must be rare."""
+    Individual splits fluctuate around the boundary, so a per-split assertion would
+    be testing noise. The mean over many independent calibration/test splits must
+    respect α (small numerical slack), and gross per-split violations must be rare."""
     alpha = 0.10
     trials = 200
     risks = []
@@ -44,7 +43,20 @@ def test_threshold_meets_risk_in_expectation():
 def test_degenerate_all_wrong_abstains_everything():
     scores = np.linspace(0, 1, 50)
     losses = np.ones(50)
-    assert calibrate_threshold(scores, losses, alpha=0.10) == 1.0
+    thr = calibrate_threshold(scores, losses, alpha=0.10)
+    assert selective_risk(scores, losses, thr)["n_answered"] == 0  # not even the score of 1.0
+
+
+def test_an_uninformative_score_can_miss_alpha():
+    """Why α is a target and carries no guarantee: with 30% of answers wrong and a score
+    that says nothing about which, some early threshold looks good enough by chance in
+    over a third of the draws, and the gate then answers at an error rate of 0.30."""
+    rng = np.random.default_rng(0)
+    answered = sum(
+        calibrate_threshold(rng.random(50), (rng.random(50) < 0.3).astype(float), 0.2) <= 1.0
+        for _ in range(500)
+    )
+    assert 0.3 < answered / 500 < 0.5
 
 
 def test_all_correct_answers_everything():
@@ -54,7 +66,7 @@ def test_all_correct_answers_everything():
 
 
 def test_empty_and_invalid_inputs():
-    assert calibrate_threshold(np.array([]), np.array([]), 0.1) == 1.0
+    assert calibrate_threshold(np.array([]), np.array([]), 0.1) > 1.0
     with pytest.raises(ValueError):
         calibrate_threshold(np.array([0.5]), np.array([2.0]), 0.1)
     with pytest.raises(ValueError):

@@ -4,9 +4,9 @@
 
 A retrieval-augmented question-answering system over industrial maintenance
 manuals, with a **conformal abstention gate**: below a calibrated confidence
-threshold it declines to answer rather than guessing, and the wrong-answer rate
-among the questions it *does* answer is bounded by α, finite-sample and
-distribution-free.
+threshold it declines to answer rather than guessing. α is the target for the
+wrong-answer rate among the questions it *does* answer, checked on held-out
+questions. It carries no finite-sample guarantee.
 
 The system is not a single model. It is four separable pieces, and the card
 below treats them separately because they fail differently:
@@ -16,7 +16,7 @@ below treats them separately because they fail differently:
 | retriever | FTS5 BM25 + brute-force cosine over `bge-small-en-v1.5` vectors, fused by reciprocal rank |
 | generator | an external instruction-tuned LLM, not shipped |
 | judge | an LLM scoring answers as correct / wrong / refused, used only offline |
-| gate | one calibrated scalar threshold, the only component carrying a guarantee |
+| gate | one calibrated scalar threshold |
 
 ## Intended use
 
@@ -33,13 +33,11 @@ verifying the citation it returns.
 The public API serves **retrieval and the gate only**. Generation is not hosted:
 the served threshold was calibrated against a 14B model, which does not fit in a
 Lambda and is not something a free endpoint should pay for per request. `/ask`
-answers 503 explaining this. Pointing `LLM_BASE_URL` at any OpenAI-compatible
-endpoint enables it, and that is a configuration change rather than a different
-code path.
+always declines, because generation is not hosted.
 
-This matters for the card because **the guarantee travels with the generator**.
-A threshold fitted against one model says nothing about another, so `/gates` and
-every gate response report the generator and score they were calibrated against.
+This matters for the card because **the threshold belongs to its generator**.
+A threshold fitted against one model says nothing about another, so `/gates`
+reports the generator and score it was calibrated against.
 
 ## Data
 
@@ -50,7 +48,7 @@ furniture. 1,752 chunks in the served index. `scripts/fetch_corpus.py` downloads
 them; raw PDFs are not committed.
 
 **Question sets.** Hand-written and generated questions with a manually grounded
-answer key, held in `evals/`. Sets were expanded over the project from 50 to 100
+answer key, held in `evals/`. Sets were expanded over the project from 20 to 100
 to 152 to 206 questions; every reported figure names the pool it came from,
 because several conclusions changed when the pool grew.
 
@@ -72,6 +70,11 @@ From `runs/gate_v3_14b.json`, calibrated against `qwen2.5:14b-instruct` with the
 | gated error rate, held out | **0.050** |
 | coverage (questions answered) | **74%** |
 
+Both error rates count the reply INSUFFICIENT EVIDENCE as an answer. Alone, the 14B
+answers 19 of the 27 test questions, all correctly, and gives that reply to the other 8.
+The gate lets through the same 19 answers and one of the replies. On this test set it
+changes nothing that a reader would see.
+
 ## Metrics
 
 Full tables in [results.md](results.md). On the 100-question pool:
@@ -81,8 +84,11 @@ Full tables in [results.md](results.md). On the 100-question pool:
 | answered a question the corpus **cannot** answer | 0.260 | 0.031 at 64% coverage | α = 0.1 met |
 | **any** mistake (unanswerable or wrong) | 0.540 | 0.312 at 64% coverage | α = 0.4, not 0.2 |
 
-Retrieval reaches recall@5 of 1.00 on the manually grounded set with real
-embeddings, so retrieval is not the bottleneck; answer correctness is.
+These rates count every reply as an answer, including INSUFFICIENT EVIDENCE. The 3B gave
+that reply to all 13 unanswerable test questions. Counting it as declined, the model alone
+answers 30 of 50 with 8 wrong (0.267), and with the gate 28 with 7 wrong (0.250).
+
+Recall@5 is 1.00 on the 15 hand-written questions and 0.83 on the 60 generated ones.
 
 Four results that shaped the design:
 
@@ -90,7 +96,7 @@ Four results that shaped the design:
    14B generator answers slightly *worse* than the 7B (0.373 vs 0.347 base
    error) and gates far better (support on unanswerable questions 0.020 vs
    0.060). What improved with scale was the model's judgement about its own
-   evidence, which is exactly what a conformal gate converts into a guarantee.
+   evidence, which is what the gate acts on.
 2. **The binding constraint was score quantisation.** A score the model *writes*
    took 9 distinct values across 152 questions, 143 of them on three values, so
    the risk-coverage curve was a cliff. Reading **P(YES)** from the token
@@ -108,10 +114,12 @@ Four results that shaped the design:
 
 ## Limitations
 
-- **The guarantee is conditional on a great deal.** It holds for the generator,
-  the score, the corpus and the question distribution it was calibrated on.
-  Change any of them and the threshold must be refitted. n = 27 for the served
-  gate, so the finite-sample correction is loose.
+- **There is no finite-sample guarantee.** The correction in the threshold formula
+  comes from conformal risk control, whose theorem does not cover the error rate among
+  answered questions (see [architecture.md](architecture.md)). The evidence for the
+  served gate is one held-out set of 27 questions.
+- **The threshold is conditional on a great deal.** It was fitted for one generator,
+  score, corpus and question distribution. Change any of them and it must be refitted.
 - **α = 0.2 is bought with coverage.** The gate meets its target by declining
   roughly a quarter to three-quarters of questions depending on configuration.
   Whether that trade is right depends on whether a wrong maintenance answer is
@@ -121,29 +129,27 @@ Four results that shaped the design:
   controls comparisons between generators; it does not make the labels ground
   truth.
 - **Exchangeability is assumed** between the calibration questions and the
-  questions a user actually asks. A user whose questions are systematically
-  harder than the pool gets no guarantee.
-- **Retrieval quality is corpus-specific.** recall@5 of 1.00 reflects a small,
-  clean, manually grounded set over one corpus.
+  questions a user actually asks. Questions that are systematically harder than the
+  pool will see more errors than the figures above.
+- **Retrieval quality is corpus-specific.** Recall@5 of 1.00 reflects 15 questions
+  written by hand over one corpus.
 - **The reranker was measured and rejected** (+0.02 recall@5 for +899 ms), and
   the anchor-free support prompt fixed granularity but not blindness to answer
   correctness. Both are written up rather than quietly removed.
 
 ## Security
 
-Retrieved text is treated as data, never as instructions.
-`evals/injection_cases.jsonl` embeds adversarial instructions inside corpus
-documents and CI asserts the system does not follow them. This is a tested
-property, not a claimed one, but the suite covers the injection patterns
-enumerated in it and cannot cover the ones nobody has thought of.
+Retrieved text is passed to the model as data, inside a fence. CI checks that the
+guard flags known injection patterns and fences retrieved text
+(`evals/injection_cases.jsonl`). It does not check how a model behaves when an
+instruction gets through, and the suite only covers the patterns listed in it.
 
 ## Safety framing
 
 The abstention is the safety feature. A RAG system's worst failure is a fluent,
-well-cited, wrong answer about a procedure someone is about to perform, and no
-confidence heuristic carries a guarantee. What this system provides is a bound
-on that failure rate among answered questions, at a stated and measured cost in
-coverage, with the citation attached so a human can check.
+well-cited, wrong answer about a procedure someone is about to perform. What this
+system provides is a measured rate for that failure among answered questions, at a
+stated cost in coverage, with the citation attached so a human can check.
 
 Any real deployment would additionally need: recalibration whenever the
 generator, prompt or corpus changes, monitoring of the abstention rate as a

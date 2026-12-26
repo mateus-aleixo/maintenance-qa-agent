@@ -47,7 +47,8 @@ def cmd_ingest(args: argparse.Namespace, cfg: Config) -> int:
 
 def _load_gate(path: Path) -> ConformalGate | None:
     if path.exists():
-        return ConformalGate.from_dict(json.loads(path.read_text()))
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        return ConformalGate.from_dict(saved.get("gate", saved))  # runs/ and models/ nest it
     return None
 
 
@@ -106,7 +107,7 @@ def cmd_calibrate(args: argparse.Namespace, cfg: Config) -> int:
     ]
     if len(rows) < 20:
         print(f"refusing to calibrate on {len(rows)} records (<20): "
-              "a guarantee fitted on nothing is a lie", file=sys.stderr)
+              "a threshold needs more data than that", file=sys.stderr)
         return 1
     scores = np.array([r["score"] for r in rows])
     losses = np.array([r["loss"] for r in rows])

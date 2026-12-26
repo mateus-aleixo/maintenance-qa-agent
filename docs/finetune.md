@@ -79,11 +79,11 @@ Training examples are about 1,700 tokens at the median and 3,277 at the longest.
 
 | generator | correct | declined, answerable | declined, unanswerable | risk at 50% coverage | gate holds α = 0.2 | coverage |
 |---|---:|---:|---:|---:|---:|---:|
-| 3B prompted (NF4, transformers) | 71.0% | 7.6% | 93.4% | 0.165 | 63.6% | 37.3% |
-| 3B fine-tuned, 40% declines (planned) | 60.0% | 26.2% | 96.7% | 0.184 | 64.8% | 34.1% |
-| 3B fine-tuned, 20% declines | 62.1% | 18.6% | 96.7% | 0.194 | 49.0% | 27.8% |
-| 3B fine-tuned, no declines | 69.0% | 0.0% | 0.0% | 0.214 | 54.1% | 24.2% |
-| 3B prompted (Q4_K_M, Ollama) | 69.7% | 6.2% | 95.1% | 0.184 | 58.5% | 26.9% |
+| 3B prompted (NF4, transformers) | 71.0% | 7.6% | 93.4% | 0.165 | 61.2% | 39.6% |
+| 3B fine-tuned, 40% declines (planned) | 60.0% | 26.2% | 96.7% | 0.184 | 61.0% | 37.7% |
+| 3B fine-tuned, 20% declines | 62.1% | 18.6% | 96.7% | 0.194 | 38.9% | 33.1% |
+| 3B fine-tuned, no declines | 69.0% | 0.0% | 0.0% | 0.214 | 44.3% | 29.1% |
+| 3B prompted (Q4_K_M, Ollama) | 69.7% | 6.2% | 95.1% | 0.184 | 55.7% | 28.7% |
 | 7B prompted (Q4_K_M, Ollama) | 76.6% | 11.7% | 96.7% | **0.068** | 94.0% | 59.5% |
 | 14B prompted (Q4_K_M, Ollama) | **77.9%** | 11.0% | 98.4% | 0.087 | **100%** | **59.8%** |
 
@@ -109,8 +109,8 @@ questions, against 103 of 134. At a fixed coverage that precision does not carry
 After its declines it has 109 replies left to rank, so its top 103, half the pool,
 include nearly all of them. The prompted model picks its top 103 from 138. The tuned
 model's risk at 50% coverage is 0.184 against 0.165, a difference of +0.019 (interval
--0.068 to 0.126). At α = 0.2 the two hold the target on about the same share of splits, 64.8% and
-63.6%, and the tuned model answers 34.1% of the questions against 37.3%.
+-0.068 to 0.126). At α = 0.2 the two hold the target on about the same share of splits, 61.0% and
+61.2%, and the tuned model answers 37.7% of the questions against 39.6%.
 
 ### 2. Fewer declines in training gave fewer declines and no more correct answers
 
@@ -145,8 +145,8 @@ against 8 of the prompted model's 134. The 40% and 20% runs have 6 of 107 and 7 
 
 The 7B, prompted, answers 76.6% of the answerable questions correctly, 16.6 points more
 than the planned run (interval 9.4 to 24.0). Behind the gate at α = 0.2 it holds the
-target on 94.0% of splits and answers 59.5% of the questions. The 3B rows hold it on 49.0
-to 64.8% of splits and answer 24.2 to 37.3%. At 50% coverage the 7B's risk is 0.068, and
+target on 94.0% of splits and answers 59.5% of the questions. The 3B rows hold it on 38.9
+to 61.2% of splits and answer 28.7 to 39.6%. At 50% coverage the 7B's risk is 0.068, and
 every 3B row's is between 0.165 and 0.214.
 
 ## Training
@@ -231,15 +231,15 @@ EVIDENCE. For the 14B, its own P(YES) is the fixed score.
 
 | generator | fixed 14B P(YES) | own P(YES) | own P(not declining) |
 |---|---|---|---|
-| 3B prompted (NF4) | 63.6%, 37.3%, 0.165 | 50.8%, 32.8%, 0.233 | 27.2%, 37.5%, 0.184 |
-| 3B fine-tuned, 40% declines | 64.8%, 34.1%, 0.184 | 60.7%, 34.9%, 0.204 | 49.7%, 36.0%, 0.194 |
-| 3B fine-tuned, 20% declines | 49.0%, 27.8%, 0.194 | 67.1%, 30.2%, 0.243 | 23.2%, 20.3%, 0.233 |
-| 3B fine-tuned, no declines | 54.1%, 24.2%, 0.214 | 74.6%, 11.1%, 0.272 | no threshold, 0.485 |
-| 3B prompted (Ollama) | 58.5%, 26.9%, 0.184 | 0.0%, 15.3%, 0.272 | 37.3%, 32.4%, 0.204 |
-| 7B prompted | 94.0%, 59.5%, 0.068 | 90.3%, 56.8%, 0.117 | 83.8%, 59.3%, 0.126 |
+| 3B prompted (NF4) | 61.2%, 39.6%, 0.165 | 50.8%, 32.8%, 0.233 | 22.1%, 49.0%, 0.184 |
+| 3B fine-tuned, 40% declines | 61.0%, 37.7%, 0.184 | 60.7%, 34.9%, 0.204 | 49.7%, 36.0%, 0.194 |
+| 3B fine-tuned, 20% declines | 38.9%, 33.1%, 0.194 | 67.1%, 30.2%, 0.243 | 0.0%, 35.6%, 0.233 |
+| 3B fine-tuned, no declines | 44.3%, 29.1%, 0.214 | 74.6%, 11.1%, 0.272 | no threshold, 0.485 |
+| 3B prompted (Ollama) | 55.7%, 28.7%, 0.184 | 0.0%, 28.2%, 0.272 | 15.4%, 44.1%, 0.204 |
+| 7B prompted | 94.0%, 59.5%, 0.068 | 90.3%, 56.8%, 0.117 | 81.7%, 60.0%, 0.126 |
 | 14B prompted | 100%, 59.8%, 0.087 | 100%, 59.8%, 0.087 | |
 
-With the fixed score, validation found a threshold on 247, 233, 210, 181, 234, 299 and
+With the fixed score, validation found a threshold on 232, 210, 175, 149, 219, 299 and
 299 of the 300 splits, in the order of the rows. The gate results at α = 0.1 and 0.3 are
 in `runs/finetune/report.json`.
 

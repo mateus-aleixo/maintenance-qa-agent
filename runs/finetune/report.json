@@ -34,28 +34,28 @@
       "gate": {
         "s_fixed": {
           "0.1": {
-            "met_rate": 0.549,
-            "coverage_mean": 0.147,
-            "coverage_p25": 0.014,
-            "coverage_p75": 0.218,
-            "risk_mean": 0.101,
-            "n_trials": 144
+            "met_rate": 0.337,
+            "coverage_mean": 0.209,
+            "coverage_p25": 0.071,
+            "coverage_p75": 0.371,
+            "risk_mean": 0.149,
+            "n_trials": 98
           },
           "0.2": {
-            "met_rate": 0.636,
-            "coverage_mean": 0.373,
-            "coverage_p25": 0.143,
-            "coverage_p75": 0.529,
-            "risk_mean": 0.168,
-            "n_trials": 247
+            "met_rate": 0.612,
+            "coverage_mean": 0.396,
+            "coverage_p25": 0.214,
+            "coverage_p75": 0.543,
+            "risk_mean": 0.179,
+            "n_trials": 232
           },
           "0.3": {
-            "met_rate": 0.934,
-            "coverage_mean": 0.472,
-            "coverage_p25": 0.386,
+            "met_rate": 0.933,
+            "coverage_mean": 0.48,
+            "coverage_p25": 0.414,
             "coverage_p75": 0.614,
-            "risk_mean": 0.186,
-            "n_trials": 290
+            "risk_mean": 0.189,
+            "n_trials": 285
           }
         },
         "s_own": {
@@ -86,28 +86,28 @@
         },
         "s_decline": {
           "0.1": {
-            "met_rate": 0.024,
-            "coverage_mean": 0.279,
-            "coverage_p25": 0.161,
-            "coverage_p75": 0.339,
-            "risk_mean": 0.319,
-            "n_trials": 42
+            "met_rate": 0.0,
+            "coverage_mean": 0.434,
+            "coverage_p25": 0.321,
+            "coverage_p75": 0.543,
+            "risk_mean": 0.326,
+            "n_trials": 16
           },
           "0.2": {
-            "met_rate": 0.272,
-            "coverage_mean": 0.375,
-            "coverage_p25": 0.186,
-            "coverage_p75": 0.514,
-            "risk_mean": 0.246,
-            "n_trials": 180
+            "met_rate": 0.221,
+            "coverage_mean": 0.49,
+            "coverage_p25": 0.443,
+            "coverage_p75": 0.543,
+            "risk_mean": 0.254,
+            "n_trials": 113
           },
           "0.3": {
-            "met_rate": 0.854,
-            "coverage_mean": 0.423,
-            "coverage_p25": 0.214,
-            "coverage_p75": 0.571,
-            "risk_mean": 0.224,
-            "n_trials": 281
+            "met_rate": 0.834,
+            "coverage_mean": 0.523,
+            "coverage_p25": 0.457,
+            "coverage_p75": 0.6,
+            "risk_mean": 0.234,
+            "n_trials": 199
           }
         }
       },
@@ -154,28 +154,28 @@
       "gate": {
         "s_fixed": {
           "0.1": {
-            "met_rate": 0.421,
-            "coverage_mean": 0.152,
-            "coverage_p25": 0.014,
-            "coverage_p75": 0.257,
-            "risk_mean": 0.112,
-            "n_trials": 121
+            "met_rate": 0.0,
+            "coverage_mean": 0.253,
+            "coverage_p25": 0.214,
+            "coverage_p75": 0.314,
+            "risk_mean": 0.194,
+            "n_trials": 70
           },
           "0.2": {
-            "met_rate": 0.648,
-            "coverage_mean": 0.341,
-            "coverage_p25": 0.257,
-            "coverage_p75": 0.457,
-            "risk_mean": 0.166,
-            "n_trials": 233
+            "met_rate": 0.61,
+            "coverage_mean": 0.377,
+            "coverage_p25": 0.286,
+            "coverage_p75": 0.471,
+            "risk_mean": 0.185,
+            "n_trials": 210
           },
           "0.3": {
-            "met_rate": 0.972,
-            "coverage_mean": 0.406,
-            "coverage_p25": 0.343,
+            "met_rate": 0.97,
+            "coverage_mean": 0.424,
+            "coverage_p25": 0.357,
             "coverage_p75": 0.5,
-            "risk_mean": 0.173,
-            "n_trials": 281
+            "risk_mean": 0.181,
+            "n_trials": 269
           }
         },
         "s_own": {
@@ -274,28 +274,28 @@
       "gate": {
         "s_fixed": {
           "0.1": {
-            "met_rate": 0.541,
-            "coverage_mean": 0.106,
-            "coverage_p25": 0.014,
-            "coverage_p75": 0.2,
-            "risk_mean": 0.113,
-            "n_trials": 109
+            "met_rate": 0.0,
+            "coverage_mean": 0.213,
+            "coverage_p25": 0.118,
+            "coverage_p75": 0.257,
+            "risk_mean": 0.246,
+            "n_trials": 50
           },
           "0.2": {
-            "met_rate": 0.49,
-            "coverage_mean": 0.278,
-            "coverage_p25": 0.114,
-            "coverage_p75": 0.457,
-            "risk_mean": 0.181,
-            "n_trials": 210
+            "met_rate": 0.389,
+            "coverage_mean": 0.331,
+            "coverage_p25": 0.207,
+            "coverage_p75": 0.471,
+            "risk_mean": 0.217,
+            "n_trials": 175
           },
           "0.3": {
-            "met_rate": 0.896,
-            "coverage_mean": 0.385,
-            "coverage_p25": 0.257,
+            "met_rate": 0.888,
+            "coverage_mean": 0.412,
+            "coverage_p25": 0.286,
             "coverage_p75": 0.529,
-            "risk_mean": 0.193,
-            "n_trials": 268
+            "risk_mean": 0.207,
+            "n_trials": 250
           }
         },
         "s_own": {
@@ -326,28 +326,28 @@
         },
         "s_decline": {
           "0.1": {
-            "met_rate": 0.029,
-            "coverage_mean": 0.172,
-            "coverage_p25": 0.129,
-            "coverage_p75": 0.186,
-            "risk_mean": 0.307,
-            "n_trials": 34
+            "met_rate": 0.0,
+            "coverage_mean": 0.311,
+            "coverage_p25": 0.257,
+            "coverage_p75": 0.371,
+            "risk_mean": 0.356,
+            "n_trials": 5
           },
           "0.2": {
-            "met_rate": 0.232,
-            "coverage_mean": 0.203,
-            "coverage_p25": 0.129,
-            "coverage_p75": 0.214,
-            "risk_mean": 0.266,
-            "n_trials": 142
+            "met_rate": 0.0,
+            "coverage_mean": 0.356,
+            "coverage_p25": 0.264,
+            "coverage_p75": 0.429,
+            "risk_mean": 0.33,
+            "n_trials": 39
           },
           "0.3": {
-            "met_rate": 0.764,
-            "coverage_mean": 0.263,
-            "coverage_p25": 0.143,
-            "coverage_p75": 0.368,
-            "risk_mean": 0.239,
-            "n_trials": 254
+            "met_rate": 0.605,
+            "coverage_mean": 0.399,
+            "coverage_p25": 0.3,
+            "coverage_p75": 0.521,
+            "risk_mean": 0.281,
+            "n_trials": 119
           }
         }
       },
@@ -394,28 +394,28 @@
       "gate": {
         "s_fixed": {
           "0.1": {
-            "met_rate": 0.538,
-            "coverage_mean": 0.099,
-            "coverage_p25": 0.014,
-            "coverage_p75": 0.175,
-            "risk_mean": 0.114,
-            "n_trials": 104
+            "met_rate": 0.0,
+            "coverage_mean": 0.198,
+            "coverage_p25": 0.096,
+            "coverage_p75": 0.289,
+            "risk_mean": 0.248,
+            "n_trials": 48
           },
           "0.2": {
-            "met_rate": 0.541,
-            "coverage_mean": 0.242,
-            "coverage_p25": 0.1,
-            "coverage_p75": 0.357,
-            "risk_mean": 0.178,
-            "n_trials": 181
+            "met_rate": 0.443,
+            "coverage_mean": 0.291,
+            "coverage_p25": 0.2,
+            "coverage_p75": 0.371,
+            "risk_mean": 0.216,
+            "n_trials": 149
           },
           "0.3": {
-            "met_rate": 0.903,
-            "coverage_mean": 0.367,
-            "coverage_p25": 0.243,
+            "met_rate": 0.897,
+            "coverage_mean": 0.391,
+            "coverage_p25": 0.286,
             "coverage_p75": 0.514,
-            "risk_mean": 0.197,
-            "n_trials": 259
+            "risk_mean": 0.211,
+            "n_trials": 242
           }
         },
         "s_own": {
@@ -505,80 +505,80 @@
       "gate": {
         "s_fixed": {
           "0.1": {
-            "met_rate": 0.487,
-            "coverage_mean": 0.111,
-            "coverage_p25": 0.014,
-            "coverage_p75": 0.143,
-            "risk_mean": 0.108,
-            "n_trials": 158
+            "met_rate": 0.264,
+            "coverage_mean": 0.153,
+            "coverage_p25": 0.071,
+            "coverage_p75": 0.171,
+            "risk_mean": 0.155,
+            "n_trials": 110
           },
           "0.2": {
-            "met_rate": 0.585,
-            "coverage_mean": 0.269,
-            "coverage_p25": 0.1,
-            "coverage_p75": 0.454,
-            "risk_mean": 0.164,
-            "n_trials": 234
+            "met_rate": 0.557,
+            "coverage_mean": 0.287,
+            "coverage_p25": 0.129,
+            "coverage_p75": 0.471,
+            "risk_mean": 0.176,
+            "n_trials": 219
           },
           "0.3": {
-            "met_rate": 0.927,
-            "coverage_mean": 0.388,
-            "coverage_p25": 0.189,
+            "met_rate": 0.926,
+            "coverage_mean": 0.394,
+            "coverage_p25": 0.2,
             "coverage_p75": 0.557,
-            "risk_mean": 0.185,
-            "n_trials": 286
+            "risk_mean": 0.188,
+            "n_trials": 282
           }
         },
         "s_own": {
           "0.1": {
             "met_rate": 0.0,
-            "coverage_mean": 0.049,
-            "coverage_p25": 0.014,
-            "coverage_p75": 0.014,
-            "risk_mean": 0.912,
-            "n_trials": 37
+            "coverage_mean": 0.226,
+            "coverage_p25": 0.157,
+            "coverage_p75": 0.296,
+            "risk_mean": 0.458,
+            "n_trials": 6
           },
           "0.2": {
             "met_rate": 0.0,
-            "coverage_mean": 0.153,
-            "coverage_p25": 0.014,
-            "coverage_p75": 0.304,
-            "risk_mean": 0.681,
-            "n_trials": 56
+            "coverage_mean": 0.282,
+            "coverage_p25": 0.2,
+            "coverage_p75": 0.357,
+            "risk_mean": 0.384,
+            "n_trials": 29
           },
           "0.3": {
-            "met_rate": 0.389,
-            "coverage_mean": 0.281,
-            "coverage_p25": 0.171,
-            "coverage_p75": 0.414,
-            "risk_mean": 0.433,
-            "n_trials": 113
+            "met_rate": 0.468,
+            "coverage_mean": 0.335,
+            "coverage_p25": 0.229,
+            "coverage_p75": 0.439,
+            "risk_mean": 0.318,
+            "n_trials": 94
           }
         },
         "s_decline": {
           "0.1": {
             "met_rate": 0.0,
-            "coverage_mean": 0.243,
-            "coverage_p25": 0.189,
-            "coverage_p75": 0.257,
-            "risk_mean": 0.264,
-            "n_trials": 42
+            "coverage_mean": 0.371,
+            "coverage_p25": 0.282,
+            "coverage_p75": 0.461,
+            "risk_mean": 0.327,
+            "n_trials": 6
           },
           "0.2": {
-            "met_rate": 0.373,
-            "coverage_mean": 0.324,
-            "coverage_p25": 0.2,
-            "coverage_p75": 0.443,
-            "risk_mean": 0.224,
-            "n_trials": 185
+            "met_rate": 0.154,
+            "coverage_mean": 0.441,
+            "coverage_p25": 0.386,
+            "coverage_p75": 0.5,
+            "risk_mean": 0.256,
+            "n_trials": 91
           },
           "0.3": {
-            "met_rate": 0.885,
-            "coverage_mean": 0.388,
-            "coverage_p25": 0.229,
-            "coverage_p75": 0.529,
-            "risk_mean": 0.212,
-            "n_trials": 288
+            "met_rate": 0.831,
+            "coverage_mean": 0.492,
+            "coverage_p25": 0.429,
+            "coverage_p75": 0.586,
+            "risk_mean": 0.238,
+            "n_trials": 183
           }
         }
       },
@@ -627,12 +627,12 @@
       "gate": {
         "s_fixed": {
           "0.1": {
-            "met_rate": 0.555,
-            "coverage_mean": 0.491,
+            "met_rate": 0.536,
+            "coverage_mean": 0.511,
             "coverage_p25": 0.471,
             "coverage_p75": 0.6,
-            "risk_mean": 0.096,
-            "n_trials": 247
+            "risk_mean": 0.1,
+            "n_trials": 237
           },
           "0.2": {
             "met_rate": 0.94,
@@ -653,12 +653,12 @@
         },
         "s_own": {
           "0.1": {
-            "met_rate": 0.636,
-            "coverage_mean": 0.373,
-            "coverage_p25": 0.268,
-            "coverage_p75": 0.5,
-            "risk_mean": 0.082,
-            "n_trials": 264
+            "met_rate": 0.598,
+            "coverage_mean": 0.401,
+            "coverage_p25": 0.3,
+            "coverage_p75": 0.514,
+            "risk_mean": 0.091,
+            "n_trials": 239
           },
           "0.2": {
             "met_rate": 0.903,
@@ -679,28 +679,28 @@
         },
         "s_decline": {
           "0.1": {
-            "met_rate": 0.133,
-            "coverage_mean": 0.559,
-            "coverage_p25": 0.514,
-            "coverage_p75": 0.6,
-            "risk_mean": 0.158,
-            "n_trials": 105
+            "met_rate": 0.048,
+            "coverage_mean": 0.577,
+            "coverage_p25": 0.529,
+            "coverage_p75": 0.629,
+            "risk_mean": 0.179,
+            "n_trials": 62
           },
           "0.2": {
-            "met_rate": 0.838,
-            "coverage_mean": 0.593,
-            "coverage_p25": 0.543,
+            "met_rate": 0.817,
+            "coverage_mean": 0.6,
+            "coverage_p25": 0.557,
             "coverage_p75": 0.643,
-            "risk_mean": 0.15,
-            "n_trials": 291
+            "risk_mean": 0.158,
+            "n_trials": 257
           },
           "0.3": {
             "met_rate": 1.0,
-            "coverage_mean": 0.599,
-            "coverage_p25": 0.557,
+            "coverage_mean": 0.604,
+            "coverage_p25": 0.571,
             "coverage_p75": 0.643,
-            "risk_mean": 0.149,
-            "n_trials": 300
+            "risk_mean": 0.154,
+            "n_trials": 282
           }
         }
       },
@@ -749,12 +749,12 @@
       "gate": {
         "s_fixed": {
           "0.1": {
-            "met_rate": 0.514,
-            "coverage_mean": 0.458,
-            "coverage_p25": 0.246,
+            "met_rate": 0.481,
+            "coverage_mean": 0.488,
+            "coverage_p25": 0.286,
             "coverage_p75": 0.614,
-            "risk_mean": 0.094,
-            "n_trials": 222
+            "risk_mean": 0.101,
+            "n_trials": 208
           },
           "0.2": {
             "met_rate": 1.0,
@@ -775,12 +775,12 @@
         },
         "s_own": {
           "0.1": {
-            "met_rate": 0.514,
-            "coverage_mean": 0.458,
-            "coverage_p25": 0.246,
+            "met_rate": 0.481,
+            "coverage_mean": 0.488,
+            "coverage_p25": 0.286,
             "coverage_p75": 0.614,
-            "risk_mean": 0.094,
-            "n_trials": 222
+            "risk_mean": 0.101,
+            "n_trials": 208
           },
           "0.2": {
             "met_rate": 1.0,
@@ -801,12 +801,12 @@
         },
         "s_fixed_noveto": {
           "0.1": {
-            "met_rate": 0.493,
-            "coverage_mean": 0.42,
-            "coverage_p25": 0.229,
-            "coverage_p75": 0.6,
-            "risk_mean": 0.101,
-            "n_trials": 217
+            "met_rate": 0.458,
+            "coverage_mean": 0.448,
+            "coverage_p25": 0.243,
+            "coverage_p75": 0.607,
+            "risk_mean": 0.108,
+            "n_trials": 203
           },
           "0.2": {
             "met_rate": 0.842,

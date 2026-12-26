@@ -8,7 +8,7 @@ compare the produced answer with the known one, which is what this does.
 The judge is never in the serving path. It labels a calibration set offline; the
 deployed gate is a single number compared against `support_score`. That matters,
 because a judge in the loop would double the cost and put a second stochastic
-component inside the guarantee it is meant to certify.
+component inside the gate it is meant to calibrate.
 
 Known limitation, stated rather than hidden: the same model family judges and
 answers, so a shared blind spot is invisible to this setup. The honest fix is a

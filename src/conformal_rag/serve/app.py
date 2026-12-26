@@ -127,8 +127,8 @@ def gate_decide(
 ) -> GateDecisionResponse:
     """Apply the calibrated threshold to a score.
 
-    Split out from generation on purpose: the gate is the part with the guarantee,
-    and it is a total function of the score. Anyone can post their own generator's
+    Split out from generation on purpose: the gate is a total function of the
+    score. Anyone can post their own generator's
     score and get the same decision this system would make.
     """
     b = bundle()

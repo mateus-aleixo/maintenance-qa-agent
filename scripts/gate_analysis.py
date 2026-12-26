@@ -1,4 +1,4 @@
-"""Why the gate cannot hit alpha on total error, and what it CAN guarantee.
+"""Why the gate cannot hit alpha on total error, and what it can meet.
 
 Two losses are calibrated against the same support scores:
 
@@ -48,7 +48,7 @@ def sweep(cal, test, loss_key, alphas):
         h = selective_risk(ts, tl, thr)
         out.append({"alpha": a, "threshold": thr, "risk": h["risk"],
                     "answer_rate": h["answer_rate"], "n": h["n_answered"],
-                    "met": h["risk"] <= a})
+                    "met": h["n_answered"] > 0 and h["risk"] <= a})
     return out
 
 

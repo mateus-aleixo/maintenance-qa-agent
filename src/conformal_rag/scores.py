@@ -69,9 +69,8 @@ def content_words(text: str) -> set[str]:
 def agreement(samples: list[str]) -> float:
     """Mean pairwise Jaccard over content words, in [0, 1].
 
-    Lexical rather than model-judged on purpose: the score feeds a calibration
-    whose whole promise is a bound, and a second sampled judgement inside it
-    would make that bound harder to reason about, not easier.
+    Lexical on purpose: the score feeds a calibration, and a second sampled
+    judgement inside it would make the measured risk harder to reason about.
     """
     sets = [content_words(s) for s in samples if s.strip()]
     sets = [s for s in sets if s]

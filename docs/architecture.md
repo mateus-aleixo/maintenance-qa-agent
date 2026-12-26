@@ -123,17 +123,23 @@ crashed on a PDF parser it never uses. The import is now lazy.
 
 RAG systems fail worst on the questions they cannot answer. Retrieval returns something
 loosely related, the model writes a fluent paragraph, and the reader has no way to tell
-that it is wrong. Confidence heuristics, such as the model seeming unsure, come with no
-guarantee.
-
-Conformal risk control does give one. Given a calibration set of questions labelled as
-answered correctly or wrongly, it chooses the confidence threshold
+that it is wrong. A threshold on a confidence score, fitted on questions labelled as
+answered correctly or wrongly, lets the system decline those. The threshold is
 
 λ̂ = inf { λ : (n/(n+1)) · R̂(λ) + 1/(n+1) ≤ α }
 
-and answers only above it. Under exchangeability, the wrong-answer rate among answered
-questions is then at most α, in finite samples and with no assumptions about the
-distribution (Angelopoulos et al., 2022; Mohri and Hashimoto, 2024). A Mondrian split gives
+where R̂(λ) is the error rate among the n calibration questions that score at least λ. The
+correction for n comes from conformal risk control (Angelopoulos et al., 2022; Mohri and
+Hashimoto, 2024). The system answers only above λ̂.
+
+α is a target checked on held-out questions. It carries no finite-sample guarantee. The
+theorem needs a fixed n and a loss that never rises with λ, and the error rate among
+answered questions has neither. The gap is real: when 30% of answers are wrong and the
+score says nothing about which, a gate fitted on 50 questions at α = 0.2 still answers in
+39% of draws, with an error rate of 0.30 (`tests/test_conformal.py`). A bound on the share
+of all questions that are answered wrongly would satisfy the theorem.
+
+A Mondrian split gives
 a separate threshold for each question type, with a fallback for small groups, the same
 construction turbofan-rul uses for operating regimes.
 

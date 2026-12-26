@@ -3,7 +3,8 @@
 The experiments in the order they were run; a section that corrects an earlier one says
 so. The question sets grew from 20 hand-written questions to 206 (126 hand-written, 80
 generated from corpus chunks). The README's headline numbers come from the 100-question
-pool, with thresholds fitted on one half and risk measured on the other.
+pool, with thresholds fitted on one half and risk measured on the other. "Two corrections
+to the gate", near the end, applies to the gate tables below.
 
 ## Verified end to end
 
@@ -140,14 +141,17 @@ from the other half.
 
 | loss | ungated risk | best achievable | verdict |
 |---|---|---|---|
-| **any mistake** (unanswerable *or* wrong answer) | 0.540 | 0.471 at any threshold; α=0.5 is the first that is met | **fails α ≤ 0.4** |
+| **any mistake** (unanswerable *or* wrong answer) | 0.540 | 0.375 at threshold 0.50; α=0.5 is the first that is met | **fails α ≤ 0.4** |
 | **answered an unanswerable question** | 0.260 | **0.031** at threshold 0.50, still answering **64%** | **works at α = 0.1** |
 
-For the second loss this is a real result: the rate of answering questions the corpus
-cannot answer falls from **26% to 3.1%**, while two thirds of questions still get
-answered. That is what a working abstention gate looks like.
+For the second loss, the rate of replying to questions the corpus cannot answer falls from
+**26% to 3.1%**, while two thirds of questions still get a reply.
 
-For the first, no threshold helps. The reason is one line of arithmetic:
+These rates count every reply as an answer, including INSUFFICIENT EVIDENCE. The 3B gave
+that reply to all 13 unanswerable test questions, so the prompt had already stopped them.
+Counting it as declined, the model alone answers 30 of 50 with 8 wrong (0.267).
+
+For the first, no threshold gets below 0.375. The reason is one line of arithmetic:
 
 ```
 support score, answerable vs unanswerable    0.640  vs  0.080   <- separated
@@ -155,13 +159,13 @@ support score, correct vs incorrect answers  0.651  vs  0.625   <- NOT separated
 ```
 
 **The score judges the excerpts, so it can see answerability and is nearly blind to
-correctness.** Conformal risk control bounds a risk its nonconformity score can rank;
-it cannot bound one the score cannot see. With 43% of *answerable* questions answered
+correctness.** A gate can lower a risk that its score can rank,
+and it cannot lower one that the score cannot see. With 43% of *answerable* questions answered
 wrongly by a 3 B model (and the judge counting INCOMPLETE as a failure) the selective
 risk floor sits near that base rate regardless of where the threshold goes.
 
 This is the honest ceiling of the design: **the gate controls "should I have answered
-at all", not "is this answer right".** Those are different guarantees and conflating
+at all", not "is this answer right".** Those are different questions and conflating
 them is exactly the mistake the repo exists to argue against.
 
 ### A self-inflicted problem: the score is quantised
@@ -243,6 +247,9 @@ risk *rises*, as the high-agreement bucket fills with confident repeated errors.
 |---|---|---|---|
 | M4 (`support_v1`) | 0.50 | 0.375 | 64% |
 | **M5 (`combined`)** | **0.40** | **0.312** | **64%** |
+
+Counting INSUFFICIENT EVIDENCE as declined, the combined gate answers 28 of 50 with 7 wrong
+(0.250), against 30 with 8 wrong for the model alone.
 
 Ungated risk is 0.540. The combined gate cuts it to **0.312 while still answering 64%
 of questions**: real progress, and still short of the α = 0.2 the project wants.
@@ -331,16 +338,15 @@ configurations could not reach at any threshold.
 The reason is in the last column of the first table. What improved with scale was not
 answer accuracy but **the model's judgement about the evidence**: mean support score on
 questions the corpus cannot answer falls **0.080 → 0.060 → 0.020**. The 14 B is
-markedly better at recognising when the excerpts do not contain the answer, and a
-conformal gate converts exactly that into a guarantee.
+markedly better at recognising when the excerpts do not contain the answer, and that is
+what the gate acts on.
 
 **So scaling bought calibration, not correctness.** That is not what "the binding
 constraint is the generator" predicted: the prediction was right about the *outcome*
 and wrong about the *mechanism*.
 
 The cost is coverage: 30% at α = 0.2, against 74% at α = 0.4. The gate reaches the
-target by declining seven questions in ten. That is a real guarantee and a real price,
-and which one matters depends on whether a wrong maintenance answer is worse than no
+target by declining seven questions in ten. Whether that is worth it depends on whether a wrong maintenance answer is worse than no
 answer: for this domain, it is.
 
 ### Correction: "a bigger judge is stricter" was wrong
@@ -368,7 +374,7 @@ thing measured so far.
 
 | score | AUC (correct vs incorrect) | best α met | risk | coverage |
 |---|---|---|---|---|
-| **`support_v1`** | 0.697 | **0.15** | **0.133** | 30% |
+| **`support_v1`** | 0.697 | **0.20** | **0.133** | 30% |
 | `support_v2` | 0.570 | none | n/a | n/a |
 | `groundedness` | 0.785 | none | n/a | n/a |
 | `self_consistency` | 0.796 | none | n/a | n/a |
@@ -376,7 +382,7 @@ thing measured so far.
 
 ![Which signal bounds total error on 14 B](figures/gate_14b.png)
 
-**The best-ranking score gives the worst guarantee at α = 0.2.** `combined` ranks
+**The best-ranking score gives the worst gate at α = 0.2.** `combined` ranks
 correctness better than everything else (AUC 0.845 vs 0.697) and cannot meet α = 0.2 at
 any threshold, while `support_v1` can.
 
@@ -399,12 +405,12 @@ into `combined` is what pollutes the head.
 
 **The practical rule:** choose a nonconformity score by the purity of its top bucket at
 the α you need, not by AUC. Selecting on AUC would have picked the score that cannot
-deliver the guarantee.
+meet the target.
 
 ### Where it does help
 
 At **α = 0.30**, `combined` answers **60%** of questions against `support_v1`'s 34%:
-nearly double the coverage for the same guarantee. So the combined score is the right
+nearly double the coverage at the same target. So the combined score is the right
 choice for a looser target and the wrong one for a tight target, which is a more precise
 statement than "better score".
 
@@ -463,7 +469,7 @@ script picks on the **calibration** half and reports the test number. It picked
 That is the honest headline of this experiment: **the selection procedure itself
 overfits at n = 50.** Had the table been scanned for the best test row, `mean(su,gr)`'s
 64% coverage would have looked like a large win over the baseline's 30%. It is not a
-win; it is a rule that fails its guarantee.
+win; it is a rule that misses its target.
 
 **Conclusion:** `support_v1` on the 14 B remains the gate: risk 0.133 at 30% coverage,
 α = 0.2. Recovering coverage needs more calibration data or a better generator, not a
@@ -574,12 +580,12 @@ noise.
 | `support_v1` | **90%** of splits | 29% (IQR 27–33%) | 0.104 |
 | `logprob` | 76% of splits | **45%** (IQR 27–58%) | 0.148 |
 
-**The logprob score buys about 16 points of coverage and holds the guarantee less
+**The logprob score buys about 16 points of coverage and meets the target less
 reliably.** That is the honest summary: not a clean win, a trade with a price.
 
-Two things worth saying about the 90% and 76%. First, conformal risk control promises
-E[risk] ≤ α *in expectation over the calibration draw*, not on every split: neither
-number is evidence of a broken method. Second, the gap between them is real: the logprob
+Two things worth saying about the 90% and 76%. First, a single
+split can miss α by chance while the mean over splits stays below it, so neither number
+means that the threshold is badly placed. Second, the gap between them is real: the logprob
 gate operates near the top of its range where few points fix the threshold, so it is
 more fragile. Its coverage IQR (27–58%) says the same thing.
 
@@ -616,8 +622,7 @@ alone against observed:
 | logprob | 62 | 0.147 | 23 | 24% | 27% |
 
 So "holds α on 76% of splits" was largely a statement about a 50-question test set,
-not about the score. Conformal risk control promises E[risk] ≤ α over the
-calibration draw; mean risk is **0.147 ≤ 0.20**, so the guarantee is being met. The
+not about the score. Mean risk over the draws is **0.147**, below the target of 0.20. The
 per-split hold rate is a stricter quantity that no amount of calibration data can
 buy, because the noise is on the other side of the split.
 
@@ -716,6 +721,26 @@ are the *hardest* subset by a wide margin: error 0.588 against 0.300-0.423 for t
 hand-written batches. A parts catalogue has no prose for the retriever to work
 with, so a part-number lookup is hard for a RAG system even though it is trivial
 for a human with the book open.
+
+## Two corrections to the gate, December 2026
+
+**α is a target.** Earlier versions of these pages said that conformal risk control bounds
+the error rate among answered questions. Its theorem does not cover that rate
+([architecture.md](architecture.md) has the reason and a counterexample), so every α here is
+a target that was checked on held-out questions.
+
+**The fallback threshold let some answers through.** When no threshold met α, the code
+returned 1.00, meant to decline everything. Scores of exactly 1.00 still passed. It now
+returns 1.01. In the tables above, a row that misses α at threshold 1.00 would now answer
+nothing, and the row for the 80 generated questions met α only because of this. No other
+verdict changes, and the served gate, at 0.17, is the same.
+
+The repeated-draw tables were measured with the old fallback. With the new one, `logprob` on
+206 questions gains up to 3 points of coverage at 10 calibration questions and under 1 point
+from 30 upwards. `support_v1` at 10 calibration questions now answers in only 348 of 1,500
+draws and meets α in 76% of those. At 62 it moves by less than 1 point.
+
+The gate figures in [finetune.md](finetune.md) use the new fallback.
 
 ## Still to come
 - **A harder hand-written batch.** Every hand-written set lands at 0.30-0.42 error

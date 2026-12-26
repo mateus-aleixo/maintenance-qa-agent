@@ -1,7 +1,7 @@
 """API contract.
 
 Every gate response carries the measured numbers next to the decision: the risk the
-threshold actually bought on held-out data, and the coverage it cost. A guarantee
+threshold actually bought on held-out data, and the coverage it cost. A risk
 quoted without its coverage is half a result, which is the same discipline the
 sibling repos apply to alpha and the false-alarm rate.
 """

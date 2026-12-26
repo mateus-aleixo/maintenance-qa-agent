@@ -4,13 +4,15 @@ Setting: each calibration item is a question the pipeline answered, with a
 confidence score s ∈ [0, 1] and a binary loss (1 = the answer was wrong). At
 deployment we answer only when s ≥ λ̂ and abstain below.
 
-λ̂ is chosen by conformal risk control (Angelopoulos et al., 2022):
+λ̂ uses the correction of conformal risk control (Angelopoulos et al., 2022):
 
     λ̂ = inf { λ : (n/(n+1)) · R̂(λ) + B/(n+1) ≤ α }
 
-with R̂(λ) the empirical mean loss among calibration items with s ≥ λ and B = 1
-the loss bound. Guarantee, under exchangeability of calibration and test items:
-E[loss | answered] ≤ α. Distribution-free, finite-sample.
+with R̂(λ) the mean loss among the n calibration items with s ≥ λ and B = 1 the
+loss bound. α is a target for E[loss | answered] and has to be checked on
+held-out questions. The theorem behind the correction needs a fixed n and a loss
+that never rises with λ. The error rate among answered questions has neither, so
+there is no finite-sample guarantee.
 
 The Mondrian variant fits one threshold per group (question type), falling back
 to the global threshold when a group has fewer than `min_group` items — the same
@@ -22,6 +24,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import numpy as np
+
+# Above every score, including a score of exactly 1: the gate declines everything.
+ABSTAIN = 1.01
 
 
 @dataclass(frozen=True)
@@ -46,16 +51,15 @@ def calibrate_threshold(
     """Smallest λ whose corrected selective risk is ≤ α.
 
     Candidate thresholds are the observed scores (plus 0 and 1): risk only
-    changes there. If even the strictest threshold cannot meet α, return a
-    threshold of 1.0 — the gate then abstains on everything, which is the only
-    honest behaviour.
+    changes there. If even the strictest threshold cannot meet α, return
+    ABSTAIN, which declines everything.
     """
     scores = np.asarray(scores, dtype=float)
     losses = np.asarray(losses, dtype=float)
     if scores.shape != losses.shape or scores.ndim != 1:
         raise ValueError("scores and losses must be 1-D and the same length")
     if not len(scores):
-        return 1.0
+        return ABSTAIN
     if losses.min() < 0 or losses.max() > 1:
         raise ValueError("losses must be in [0, 1]")
 
@@ -67,14 +71,14 @@ def calibrate_threshold(
         corrected = (n_kept / (n_kept + 1)) * risk + 1.0 / (n_kept + 1)
         if corrected <= alpha:
             return float(lam)
-    return 1.0
+    return ABSTAIN
 
 
 @dataclass
 class ConformalGate:
     alpha: float = 0.10
     min_group: int = 30
-    global_threshold: float = 1.0
+    global_threshold: float = ABSTAIN
     group_thresholds: dict[str, float] = field(default_factory=dict)
 
     def fit(

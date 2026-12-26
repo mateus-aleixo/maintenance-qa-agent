@@ -84,7 +84,7 @@ def test_health(client):
 
 
 def test_gates_reports_the_trade_not_just_the_bound(client):
-    """A guarantee quoted without its coverage is half a result."""
+    """A risk quoted without its coverage is half a result."""
     g = client.get("/gates").json()
     assert g["alpha"] == 0.2 and g["threshold"] == 0.17
     assert g["ungated_risk"] > g["held_out_risk"]      # the gate bought something
